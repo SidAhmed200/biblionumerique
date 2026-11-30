@@ -1,0 +1,12 @@
+{% extends 'bib/base.html' %}
+{% block title %}Retourner Emprunt{% endblock %}
+{% block content %}
+<h2>Retourner Emprunt</h2>
+<p>Livre: {{ emprunt.livre.titre }}</p>
+<form method="post">
+    {% csrf_token %}
+    <label>Date de retour:</label>
+    <input type="date" name="date_retour" required><br>
+    <button type="submit">Retourner</button>
+</form>
+{% endblock %}

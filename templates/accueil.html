@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; margin: 3rem 0;">
+    <h2 style="color: #495057; margin-bottom: 2rem;">Bienvenue sur la Bibliothèque Numérique</h2>
+
+    <div class="detail-section" style="max-width: 600px; margin: 0 auto;">
+        <p style="font-size: 1.2rem; color: #6c757d;">Votre plateforme de gestion de bibliothèque moderne</p>
+        <p style="font-size: 1.1rem; color: #495057;">Nombre de visites : <strong>{{ visites }}</strong></p>
+    </div>
+
+    {% if user.is_authenticated %}
+    <div style="margin-top: 3rem;">
+        <h3 style="color: #495057; margin-bottom: 2rem;">Navigation rapide</h3>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+            <a href="{% url 'liste_auteurs' %}" class="btn btn-primary" style="min-width: 150px;">📚 Gérer les Auteurs</a>
+            <a href="{% url 'liste_livres' %}" class="btn btn-primary" style="min-width: 150px;">📖 Gérer les Livres</a>
+            <a href="{% url 'liste_emprunts' %}" class="btn btn-primary" style="min-width: 150px;">📋 Gérer les Emprunts</a>
+        </div>
+
+        {% if perms.gestion.add_auteur or perms.gestion.add_livre or perms.gestion.add_emprunt %}
+        <div style="margin-top: 2rem;">
+            <h4 style="color: #495057; margin-bottom: 1rem;">Actions rapides (Admin)</h4>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                {% if perms.gestion.add_auteur %}
+                <a href="{% url 'creer_auteur' %}" class="btn btn-success">➕ Nouvel Auteur</a>
+                {% endif %}
+                {% if perms.gestion.add_livre %}
+                <a href="{% url 'creer_livre' %}" class="btn btn-success">➕ Nouveau Livre</a>
+                {% endif %}
+                {% if perms.gestion.add_emprunt %}
+                <a href="{% url 'creer_emprunt' %}" class="btn btn-success">➕ Nouvel Emprunt</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div style="margin-top: 3rem;">
+        <p style="font-size: 1.1rem; color: #6c757d; margin-bottom: 2rem;">Connectez-vous pour accéder à la gestion de la bibliothèque</p>
+        <a href="{% url 'comptes:login' %}" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;">🔐 Se connecter</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

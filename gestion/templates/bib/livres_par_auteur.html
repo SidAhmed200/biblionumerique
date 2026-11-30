@@ -1,0 +1,13 @@
+{% extends 'bib/base.html' %}
+{% block title %}Livres de {{ auteur }}{% endblock %}
+{% block content %}
+<h2>Livres de {{ auteur }}</h2>
+<ul>
+    {% for livre in livres %}
+    <li><strong><a href="{% url 'detail_livre' livre.pk %}">{{ livre.titre }}</a></strong> ({{ livre.date_publication|date:"Y" }})</li>
+    {% empty %}
+    <li>Aucun livre pour cet auteur.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'detail_auteur' auteur.id %}" class="btn btn-secondary">Retour à l'auteur</a>
+{% endblock %}

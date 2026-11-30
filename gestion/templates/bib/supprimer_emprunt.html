@@ -1,0 +1,11 @@
+{% extends 'bib/base.html' %}
+{% block title %}Supprimer Emprunt{% endblock %}
+{% block content %}
+<h2>Supprimer Emprunt</h2>
+<p>Êtes-vous sûr de vouloir supprimer l'emprunt de {{ emprunt.livre.titre }} par {{ emprunt.utilisateur }} ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui, supprimer</button>
+    <a href="{% url 'liste_emprunts' %}">Annuler</a>
+</form>
+{% endblock %}

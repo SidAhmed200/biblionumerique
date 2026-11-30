@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Bibliothèque Numérique{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Bibliothèque Numérique</h1>
+        <nav>
+            {% if user.is_authenticated %}
+                <p class="role-info">Bienvenue {{ user.username }} ! ({{ user.groups.first.name|default:"Aucun groupe" }})</p>
+                <a href="{% url 'comptes:logout' %}">Déconnexion</a>
+                <br>
+                <a href="{% url 'liste_auteurs' %}">Voir les Auteurs</a> |
+                <a href="{% url 'liste_livres' %}">Voir les Livres</a> |
+                <a href="{% url 'liste_emprunts' %}">Voir les Emprunts</a>
+                {% if perms.gestion.add_auteur or perms.gestion.change_auteur or perms.gestion.delete_auteur %}
+                <br>
+                <div class="admin-actions">
+                <strong>Actions Admin:</strong>
+                {% if perms.gestion.add_auteur %}<a href="{% url 'creer_auteur' %}" class="btn btn-primary">Créer Auteur</a>{% endif %}
+                {% if perms.gestion.add_livre %}<a href="{% url 'creer_livre' %}" class="btn btn-primary">Créer Livre</a>{% endif %}
+                {% if perms.gestion.add_emprunt %}<a href="{% url 'creer_emprunt' %}" class="btn btn-primary">Créer Emprunt</a>{% endif %}
+                </div>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'comptes:login' %}" class="btn btn-primary">Se connecter</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2024 Bibliothèque Numérique - Tous droits réservés</p>
+        <p>Développé avec Django</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'bib/base.html' %}
+{% block title %}Emprunts{% endblock %}
+{% block content %}
+<h2>Liste des Emprunts</h2>
+{% if perms.gestion.add_emprunt %}
+<a href="{% url 'creer_emprunt' %}" class="btn btn-primary">Créer un Emprunt</a>
+{% endif %}
+<ul>
+    {% for emprunt in emprunts %}
+    <li>
+        <strong>{{ emprunt.livre.titre }}</strong> emprunté par {{ emprunt.nom_lecteur }} le {{ emprunt.date_emprunt }}
+        {% if emprunt.date_retour %}
+            <span style="color: green;">- retourné le {{ emprunt.date_retour }}</span>
+        {% else %}
+            <span style="color: orange;">- en cours</span>
+            {% if perms.gestion.change_emprunt %}
+            <div class="actions">
+                <a href="{% url 'retourner_emprunt' emprunt.id %}" class="btn btn-success">Retourner</a>
+            </div>
+            {% endif %}
+        {% endif %}
+        <div class="actions">
+            <a href="{% url 'detail_emprunt' emprunt.id %}" class="btn btn-secondary">Détails</a>
+            {% if perms.gestion.delete_emprunt %}
+            <form method="post" action="{% url 'supprimer_emprunt' emprunt.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'accueil' %}" class="btn btn-secondary">Retour à l'accueil</a>
+{% endblock %}

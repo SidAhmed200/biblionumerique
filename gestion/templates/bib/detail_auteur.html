@@ -1,0 +1,33 @@
+{% extends 'bib/base.html' %}
+{% block title %}Détail Auteur{% endblock %}
+{% block content %}
+<h2>Détail Auteur</h2>
+<div class="detail-section">
+    <div class="detail-field">
+        <span class="detail-label">Nom:</span>
+        <span class="detail-value">{{ auteur.nom }}</span>
+    </div>
+    <div class="detail-field">
+        <span class="detail-label">Prénom:</span>
+        <span class="detail-value">{{ auteur.prenom }}</span>
+    </div>
+    <div class="detail-field">
+        <span class="detail-label">Nationalité:</span>
+        <span class="detail-value">{{ auteur.nationalite }}</span>
+    </div>
+    <div class="detail-field">
+        <span class="detail-label">Date de naissance:</span>
+        <span class="detail-value">{{ auteur.date_naissance }}</span>
+    </div>
+</div>
+<div class="actions">
+    {% if perms.gestion.change_auteur %}
+    <a href="{% url 'modifier_auteur' auteur.id %}" class="btn btn-success">Modifier</a>
+    {% endif %}
+    {% if perms.gestion.delete_auteur %}
+    <a href="{% url 'supprimer_auteur' auteur.id %}" class="btn btn-danger">Supprimer</a>
+    {% endif %}
+    <a href="{% url 'liste_auteurs' %}" class="btn btn-secondary">Retour à la liste</a>
+    <a href="{% url 'accueil' %}" class="btn btn-secondary">Accueil</a>
+</div>
+{% endblock %}

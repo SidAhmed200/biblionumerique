@@ -1,0 +1,26 @@
+{% extends 'bib/base.html' %}
+{% block title %}Créer un Livre{% endblock %}
+{% block content %}
+<h2>Créer un Livre</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="titre">Titre:</label>
+    <input type="text" id="titre" name="titre" required>
+
+    <label for="auteur">Auteur:</label>
+    <select id="auteur" name="auteur" required>
+        {% for auteur in auteurs %}
+        <option value="{{ auteur.id }}">{{ auteur.prenom }} {{ auteur.nom }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="isbn">ISBN:</label>
+    <input type="text" id="isbn" name="isbn">
+
+    <label for="date_publication">Date de publication:</label>
+    <input type="date" id="date_publication" name="date_publication">
+
+    <button type="submit" class="btn btn-primary">Créer le livre</button>
+    <a href="{% url 'liste_livres' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

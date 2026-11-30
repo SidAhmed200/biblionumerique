@@ -1,0 +1,28 @@
+{% extends 'bib/base.html' %}
+{% block title %}Auteurs{% endblock %}
+{% block content %}
+<h2>Liste des Auteurs</h2>
+{% if perms.gestion.add_auteur %}
+<a href="{% url 'creer_auteur' %}" class="btn btn-primary">Ajouter un Auteur</a>
+{% endif %}
+<ul>
+    {% for auteur in auteurs %}
+    <li>
+        <strong>{{ auteur.prenom }} {{ auteur.nom }}</strong>
+        <div class="actions">
+            <a href="{% url 'detail_auteur' auteur.id %}" class="btn btn-secondary">Détails</a>
+            {% if perms.gestion.change_auteur %}
+            <a href="{% url 'modifier_auteur' auteur.id %}" class="btn btn-success">Modifier</a>
+            {% endif %}
+            {% if perms.gestion.delete_auteur %}
+            <form method="post" action="{% url 'supprimer_auteur' auteur.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'accueil' %}" class="btn btn-secondary">Retour à l'accueil</a>
+{% endblock %}

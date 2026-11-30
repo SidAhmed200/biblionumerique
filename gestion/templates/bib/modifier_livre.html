@@ -1,0 +1,26 @@
+{% extends 'bib/base.html' %}
+{% block title %}Modifier un Livre{% endblock %}
+{% block content %}
+<h2>Modifier un Livre</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="titre">Titre:</label>
+    <input type="text" id="titre" name="titre" value="{{ livre.titre }}" required><br><br>
+
+    <label for="auteur">Auteur:</label>
+    <select id="auteur" name="auteur" required>
+        {% for auteur in auteurs %}
+        <option value="{{ auteur.id }}" {% if auteur.id == livre.auteur.id %}selected{% endif %}>{{ auteur.prenom }} {{ auteur.nom }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label for="isbn">ISBN:</label>
+    <input type="text" id="isbn" name="isbn" value="{{ livre.isbn }}"><br><br>
+
+    <label for="date_publication">Date de publication:</label>
+    <input type="date" id="date_publication" name="date_publication" value="{{ livre.date_publication|date:'Y-m-d' }}"><br><br>
+
+    <button type="submit">Modifier</button>
+</form>
+<a href="{% url 'liste_livres' %}">Retour à la liste</a>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'bib/base.html' %}
+{% block title %}Détail Livre{% endblock %}
+{% block content %}
+<h2>Détail Livre</h2>
+<p>Titre: {{ livre.titre }}</p>
+<p>Auteur: {{ livre.auteur }}</p>
+<a href="{% url 'liste_livres' %}">Retour</a>
+{% endblock %}

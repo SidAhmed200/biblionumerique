@@ -1,0 +1,17 @@
+{% extends 'bib/base.html' %}
+{% block title %}Modifier Auteur{% endblock %}
+{% block content %}
+<h2>Modifier Auteur</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>Nom:</label>
+    <input type="text" name="nom" value="{{ auteur.nom }}" required><br>
+    <label>Prénom:</label>
+    <input type="text" name="prenom" value="{{ auteur.prenom }}" required><br>
+    <label>Nationalité:</label>
+    <input type="text" name="nationalite" value="{{ auteur.nationalite }}" required><br>
+    <label>Date de naissance:</label>
+    <input type="date" name="date_naissance" value="{{ auteur.date_naissance|date:'Y-m-d' }}" required><br>
+    <button type="submit">Modifier</button>
+</form>
+{% endblock %}

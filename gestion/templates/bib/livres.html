@@ -1,0 +1,27 @@
+{% extends 'bib/base.html' %}
+{% block title %}Livres{% endblock %}
+{% block content %}
+<h2>Liste des Livres</h2>
+{% if perms.gestion.add_livre %}
+<a href="{% url 'creer_livre' %}" class="btn btn-primary">Ajouter un Livre</a>
+{% endif %}
+<ul>
+    {% for livre in livres %}
+    <li>
+        <strong><a href="{% url 'detail_livre' livre.pk %}">{{ livre.titre }}</a></strong> par {{ livre.auteur }}
+        <div class="actions">
+            {% if perms.gestion.change_livre %}
+            <a href="{% url 'modifier_livre' livre.pk %}" class="btn btn-success">Modifier</a>
+            {% endif %}
+            {% if perms.gestion.delete_livre %}
+            <form method="post" action="{% url 'supprimer_livre' livre.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </form>
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+<a href="{% url 'accueil' %}" class="btn btn-secondary">Retour à l'accueil</a>
+{% endblock %}
